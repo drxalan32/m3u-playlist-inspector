@@ -147,6 +147,17 @@ def main() -> int:
 
     try:
         source = args.playlist.read_text(encoding="utf-8-sig")
+        paths = [args.playlist]
+        for report in (args.json_path, args.csv_path):
+            if report is None:
+                continue
+            for path in paths:
+                if report.resolve() == path.resolve() or (
+                    report.exists() and path.exists() and report.samefile(path)
+                ):
+                    print("Playlist and report paths must be distinct.", file=sys.stderr)
+                    return 2
+            paths.append(report)
     except (OSError, UnicodeError) as exc:
         print(f"Could not read playlist: {exc}", file=sys.stderr)
         return 2

@@ -49,6 +49,8 @@ The tool prints the number of entries, errors, warnings, duplicate URLs, and the
 python3 m3u_inspector.py path/to/playlist.m3u --json report.json --csv report.csv
 ```
 
+Use separate paths for the playlist and each report. A collision exits with code 2 before writing any report.
+
 ### 4. Display parsed channel names
 
 ```bash
