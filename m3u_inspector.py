@@ -74,6 +74,8 @@ def _extinf_problem(value: str) -> str | None:
 def parse_playlist(text: str) -> tuple[list[Entry], list[Issue], bool]:
     # str.splitlines() also breaks on U+2028, NEL, form feed, etc., which would shift line
     # numbers relative to the browser tools. Only CR, LF and CRLF end a playlist line.
+    # Match the CLI's utf-8-sig decoding when callers pass already decoded text.
+    text = text.removeprefix("\ufeff")
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     issues: list[Issue] = []
     entries: list[Entry] = []

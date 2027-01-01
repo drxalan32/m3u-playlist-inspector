@@ -4,6 +4,13 @@ from m3u_inspector import parse_playlist
 
 
 class PlaylistParserTests(unittest.TestCase):
+    def test_bom_header_matches_cli_input(self):
+        text = "\ufeff#EXTM3U\n#EXTINF:10,Sample\nhttps://example.test/item\n"
+        entries, issues, valid = parse_playlist(text)
+        self.assertTrue(valid)
+        self.assertEqual(issues, [])
+        self.assertEqual([(e.line, e.name) for e in entries], [(2, "Sample")])
+
     def test_valid_playlist(self):
         entries, issues, valid = parse_playlist(
             "#EXTM3U\n#EXTINF:-1,News\nhttps://example.test/news.m3u8\n"
